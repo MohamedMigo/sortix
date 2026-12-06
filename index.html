@@ -56,9 +56,9 @@ footer .flogo img{height:46px;width:auto;display:block}
 .hero-ring{position:absolute;right:-180px;top:60px;width:720px;height:720px;opacity:.5}
 .hero-in{position:relative;z-index:2}
 .hero .eyebrow{display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(27,228,72,.34);background:rgba(27,228,72,.07);border-radius:100px;padding:7px 16px;color:#A8FFC6}
-h1{font-size:clamp(44px,5.6vw,86px);line-height:1.02;letter-spacing:-0.035em;font-weight:800;margin:28px 0 0;max-width:15ch}
+h1{font-size:clamp(34px,5.6vw,86px);line-height:1.04;letter-spacing:-0.035em;font-weight:800;margin:28px 0 0;max-width:min(15ch,100%)}
 h1 .hi{color:var(--green)}
-.hero p.lead{font-size:19.5px;line-height:1.6;color:#B7C2D6;max-width:60ch;margin-top:26px}
+.hero p.lead{font-size:19.5px;line-height:1.6;color:#B7C2D6;max-width:min(60ch,100%);margin-top:26px}
 .hero-actions{display:flex;gap:14px;margin-top:38px;flex-wrap:wrap}
 .btn{background:transparent;display:inline-flex;align-items:center;gap:10px;border-radius:100px;padding:15px 28px;font-size:14.5px;font-weight:650;transition:.22s;border:1px solid transparent}
 .btn-primary{background:var(--green);color:#04180C}
@@ -77,9 +77,10 @@ h1 .hi{color:var(--green)}
 section{position:relative}
 .sec{padding:110px 0}
 .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:40px;margin-bottom:56px;flex-wrap:wrap}
-h2{font-size:clamp(32px,3.4vw,52px);line-height:1.06;letter-spacing:-0.03em;font-weight:780;max-width:20ch}
+.sec-head>div{min-width:0;max-width:100%}
+h2{font-size:clamp(27px,3.4vw,52px);line-height:1.08;letter-spacing:-0.03em;font-weight:780;max-width:min(20ch,100%)}
 h2 .hi{color:var(--green)}
-.sub{color:var(--muted);font-size:16px;max-width:46ch;line-height:1.65}
+.sub{color:var(--muted);font-size:16px;max-width:min(46ch,100%);line-height:1.65}
 .sec-num{font-size:12px;letter-spacing:.2em;color:var(--muted2);font-weight:600;margin-bottom:14px}
 
 /* ---------- what ---------- */
@@ -183,7 +184,7 @@ table.cmp th.mine{color:var(--green)}
 /* ---------- footer ---------- */
 footer{border-top:1px solid var(--line);padding:70px 0 46px;background:linear-gradient(180deg,transparent,rgba(14,124,74,.10))}
 .foot-top{display:flex;justify-content:space-between;align-items:flex-start;gap:40px;flex-wrap:wrap}
-.foot-h{font-size:clamp(30px,3.2vw,46px);font-weight:790;letter-spacing:-0.03em;max-width:16ch;line-height:1.05}
+.foot-h{font-size:clamp(26px,3.2vw,46px);font-weight:790;letter-spacing:-0.03em;max-width:min(16ch,100%);line-height:1.08}
 .foot-h .hi{color:var(--green)}
 .foot-meta{display:flex;gap:60px;flex-wrap:wrap}
 .foot-meta .col .h{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted2);margin-bottom:10px}
@@ -268,7 +269,7 @@ body.cart-open .cart{transform:none}
 .qty{display:inline-flex;align-items:center;gap:0;border:1px solid var(--line2);border-radius:100px;overflow:hidden}
 .qty button{background:transparent;border:0;color:var(--text);width:26px;height:26px;cursor:pointer;font-size:14px;line-height:1}
 .qty button:hover{background:rgba(255,255,255,.06)}
-.qty .n{min-width:24px;text-align:center;font-size:13px;font-weight:650}
+.qty .n{min-width:62px;text-align:center;font-size:13px;font-weight:650}
 .rm{background:transparent;border:0;color:var(--muted2);font:inherit;font-size:12px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .rm:hover{color:#FF8080}
 .cart-empty{color:var(--muted);font-size:14px;padding:40px 0;text-align:center;line-height:1.6}
@@ -285,6 +286,48 @@ body.cart-open .cart{transform:none}
 body.toast-on .toast{opacity:1;transform:translate(-50%,0)}
 @media (max-width:1080px){.shop-grid{grid-template-columns:1fr 1fr}}
 @media (max-width:640px){.shop-grid{grid-template-columns:1fr}}
+
+
+@media (max-width:720px){
+  table.cmp thead{display:none}
+  table.cmp,table.cmp tbody,table.cmp tr,table.cmp td{display:block;width:100%}
+  table.cmp tr{border:1px solid var(--line);border-radius:14px;margin-bottom:12px;padding:4px 0 8px}
+  table.cmp td{border:0;padding:8px 16px;display:flex;align-items:center;justify-content:space-between;text-align:right;gap:12px}
+  table.cmp td:first-child{font-weight:700;border-bottom:1px solid var(--line);margin-bottom:6px;padding-bottom:12px}
+  table.cmp td::before{content:attr(data-label);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
+  table.cmp td:first-child::before{content:none}
+  table.cmp td.mine{background:rgba(27,228,72,.07);border-radius:10px;margin:2px 10px;padding:10px 12px}
+  table.cmp td.mine::before{color:var(--green)}
+  .legend{font-size:11px;line-height:1.8}
+  .cart{width:100vw;max-width:100vw;border-left:0}
+  .nav-links{display:none}
+  .nav-cta{display:none}
+  .nav-in{padding:12px 18px;gap:10px}
+  .logo img{height:28px}
+  .add{padding:12px 16px;min-height:44px}
+  .qty button{width:36px;height:36px;font-size:16px}
+  .rm{font-size:13px;padding:8px 0}
+  .cart-top .x{width:38px;height:38px}
+  .cart-actions .btn{min-height:46px}
+  .ci{gap:12px;padding:12px 0}
+  .ci .thumb{width:52px;height:52px;border-radius:10px}
+  .ci .meta .nm{font-size:14.5px}
+  .ci .meta .pr{font-size:12px;margin-top:3px}
+  .cart-items{padding:4px 18px 0}
+  .cart-top{padding:16px 18px}
+  .cart-foot{padding:14px 18px 18px}
+  .sc-buy{flex-wrap:wrap;gap:10px}
+  .sc-buy .add{width:100%;justify-content:center}
+  .hero-stats-in{grid-template-columns:1fr 1fr}
+  .stat{padding:20px 0 22px}
+  .stat .k{font-size:21px}
+  .stat .v{font-size:11px}
+  .foot-meta{gap:28px}
+  .wrap{padding-left:20px;padding-right:20px}
+  .shop-note{display:block;line-height:1.6}
+  .shop-note b{display:block;margin-bottom:2px}
+  table.cmp td.mine{margin:2px 0}
+}
 
 /* screenshot mode */
 html.shot body{overflow:hidden}
@@ -518,32 +561,32 @@ html.shot .nav{position:static}
           </thead>
           <tbody>
             <tr>
-              <td>AI sorting</td>
-              <td class="mark y">✓</td>
-              <td class="mark n">✗</td>
-              <td class="mark n">✗</td>
-              <td class="mark mine">✓*</td>
+              <td data-label="Capability">AI sorting</td>
+              <td data-label="TOMRA" class="mark y">✓</td>
+              <td data-label="TileGreen" class="mark n">✗</td>
+              <td data-label="BioMasr" class="mark n">✗</td>
+              <td data-label="SORTIX" class="mark mine">✓*</td>
             </tr>
             <tr>
-              <td>Waste upcycling</td>
-              <td class="mark n">✗</td>
-              <td class="mark y">✓</td>
-              <td class="mark y">✓</td>
-              <td class="mark mine">✓*</td>
+              <td data-label="Capability">Waste upcycling</td>
+              <td data-label="TOMRA" class="mark n">✗</td>
+              <td data-label="TileGreen" class="mark y">✓</td>
+              <td data-label="BioMasr" class="mark y">✓</td>
+              <td data-label="SORTIX" class="mark mine">✓*</td>
             </tr>
             <tr>
-              <td>Offline SME retrofit</td>
-              <td class="mark n">—</td>
-              <td class="mark n">✗</td>
-              <td class="mark n">✗</td>
-              <td class="mark mine">✓*</td>
+              <td data-label="Capability">Offline SME retrofit</td>
+              <td data-label="TOMRA" class="mark n">—</td>
+              <td data-label="TileGreen" class="mark n">✗</td>
+              <td data-label="BioMasr" class="mark n">✗</td>
+              <td data-label="SORTIX" class="mark mine">✓*</td>
             </tr>
             <tr>
-              <td>Five-product ecosystem</td>
-              <td class="mark n">✗</td>
-              <td class="mark n">✗</td>
-              <td class="mark n">✗</td>
-              <td class="mark mine">✓*</td>
+              <td data-label="Capability">Five-product ecosystem</td>
+              <td data-label="TOMRA" class="mark n">✗</td>
+              <td data-label="TileGreen" class="mark n">✗</td>
+              <td data-label="BioMasr" class="mark n">✗</td>
+              <td data-label="SORTIX" class="mark mine">✓*</td>
             </tr>
           </tbody>
         </table>
@@ -729,6 +772,19 @@ const PRODUCTS = [
    line:'Biomaterials and bioplastics from agricultural waste, for packaging and plastic manufacturers.', buyer:'packaging & plastics'}
 ];
 
+
+/* UNITS — how each product is sold. label = shown on the card,
+   short = shown beside a quantity, step = the + / - increment. */
+const UNITS = {
+  'sortix-ai':      {label:'per unit', short:'unit', step:1},
+  'eco-blocks':     {label:'per piece', short:'pcs', step:100},
+  'bio-fertilizer': {label:'per ton', short:'t', step:1},
+  'biogas':         {label:'per m\u00b3', short:'m\u00b3', step:100},
+  'bioplastics':    {label:'per ton', short:'t', step:1}
+};
+const unitOf = id => UNITS[id] || {label:'per unit', short:'unit', step:1};
+const qtyLabel = (id,n) => n.toLocaleString() + ' ' + unitOf(id).short;
+
 const byId = Object.fromEntries(PRODUCTS.map(p => [p.id, p]));
 const money = id => {
   const v = PRICES[id];
@@ -746,7 +802,7 @@ document.getElementById('shopGrid').innerHTML = PRODUCTS.map(p => `
       <p>${p.line}</p>
       <div class="for">For <b>${p.buyer}</b></div>
       <div class="sc-buy">
-        <div class="price">${priceLabel(p.id)}<small>quoted per project</small></div>
+        <div class="price">${priceLabel(p.id)}<small>${unitOf(p.id).label} &middot; quoted on request</small></div>
         <button class="add" data-add="${p.id}" type="button">Add to cart</button>
       </div>
     </div>
@@ -760,7 +816,7 @@ const save = () => { try { localStorage.setItem(KEY, JSON.stringify(cart)); } ca
 
 function renderCart() {
   const ids = Object.keys(cart).filter(id => cart[id] > 0 && byId[id]);
-  const count = ids.reduce((n, id) => n + cart[id], 0);
+  const count = ids.length;
   document.getElementById('cartCount').textContent = count;
   document.getElementById('cartHeadCount').textContent = count ? '(' + count + ')' : '';
   const box = document.getElementById('cartItems');
@@ -773,9 +829,9 @@ function renderCart() {
         <div class="thumb"><img src="${p.img}" alt=""></div>
         <div class="meta">
           <div class="nm">${p.name}</div>
-          <div class="pr">${priceLabel(id)}</div>
+          <div class="pr">${priceLabel(id)} &middot; ${unitOf(id).label}</div>
           <div class="row">
-            <span class="qty"><button data-dec="${id}" type="button">&minus;</button><span class="n">${cart[id]}</span><button data-inc="${id}" type="button">+</button></span>
+            <span class="qty"><button data-dec="${id}" type="button">&minus;</button><span class="n">${qtyLabel(id, cart[id])}</span><button data-inc="${id}" type="button">+</button></span>
             <button class="rm" data-rm="${id}" type="button">Remove</button>
           </div>
         </div>
@@ -786,7 +842,7 @@ function renderCart() {
   const total = priced.reduce((s, id) => s + money(id) * cart[id], 0);
   const el = document.getElementById('cartTotal');
   if (!ids.length) el.innerHTML = 'Quoted on request';
-  else if (!priced.length) el.innerHTML = 'Quoted on request<small>' + count + ' line' + (count > 1 ? 's' : '') + ' &middot; no price published</small>';
+  else if (!priced.length) el.innerHTML = 'Quoted on request<small>' + ids.length + ' line' + (ids.length > 1 ? 's' : '') + </small>';
   else el.innerHTML = (CURRENCY ? CURRENCY + ' ' : '') + total.toLocaleString() + (priced.length < ids.length ? '<small>excludes lines quoted on request</small>' : '');
 }
 
@@ -798,13 +854,13 @@ document.addEventListener('click', e => {
   if (!t) return;
   if (t.dataset.add) {
     const id = t.dataset.add;
-    cart[id] = (cart[id] || 0) + 1;
+    cart[id] = (cart[id] || 0) + unitOf(id).step;
     save(); renderCart(); openCart();
     t.textContent = 'Added'; setTimeout(() => t.textContent = 'Add to cart', 1100);
     return;
   }
-  if (t.dataset.inc) { cart[t.dataset.inc]++; save(); renderCart(); return; }
-  if (t.dataset.dec) { cart[t.dataset.dec]--; if (cart[t.dataset.dec] <= 0) delete cart[t.dataset.dec]; save(); renderCart(); return; }
+  if (t.dataset.inc) { const id=t.dataset.inc; cart[id]=(cart[id]||0)+unitOf(id).step; save(); renderCart(); return; }
+  if (t.dataset.dec) { const id=t.dataset.dec; cart[id]=(cart[id]||0)-unitOf(id).step; if (cart[id] <= 0) delete cart[id]; save(); renderCart(); return; }
   if (t.dataset.rm) { delete cart[t.dataset.rm]; save(); renderCart(); }
 });
 document.getElementById('cartBtn').addEventListener('click', openCart);
@@ -816,7 +872,7 @@ document.getElementById('clearCart').addEventListener('click', () => { cart = {}
 document.getElementById('copyReq').addEventListener('click', async () => {
   const ids = Object.keys(cart).filter(id => cart[id] > 0 && byId[id]);
   if (!ids.length) { openCart(); return; }
-  const lines = ids.map(id => '- ' + byId[id].name + ' x' + cart[id] + ' (' + priceLabel(id) + ')');
+  const lines = ids.map(id => '- ' + byId[id].name + ': ' + qtyLabel(id, cart[id]) + ' (' + priceLabel(id) + ' ' + unitOf(id).label + ')');
   const text = 'SORTIX — request for quote\n' + lines.join('\n') + '\n\nName:\nCompany:\nDelivery city:';
   try { await navigator.clipboard.writeText(text); } catch (e) {
     const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
@@ -830,7 +886,7 @@ renderCart();
 /* screenshot helper: ?cart=1 opens the drawer */
 const qs = new URLSearchParams(location.search);
 if (qs.get('cart') === '1') {
-  if (!Object.keys(cart).length) { cart = {'sortix-ai':1,'eco-blocks':2,'bio-fertilizer':1}; renderCart(); }
+  if (!Object.keys(cart).length) { cart = {'sortix-ai':1,'eco-blocks':500,'bio-fertilizer':2,'biogas':1200,'bioplastics':3}; renderCart(); }
   openCart();
 }
 
